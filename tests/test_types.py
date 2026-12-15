@@ -166,6 +166,33 @@ class TestPropertyAliasesWithRealTypes:
             "Span missing inherited 'classification' alias"
         )
 
+    def test_interval_types_alias_targets_to_components(self):
+        from clams_vocabulary.types.time_frame.archetype import (
+            TimeFrame,
+        )
+        from clams_vocabulary.types.token.archetype import Token
+        for cls in (TimeFrame, Token):
+            assert cls._property_aliases['components'] == {
+                'targets', 'components',
+            }
+
+    def test_video_object_aliases_polygons_to_components(self):
+        from clams_vocabulary.types.video_object.archetype import (
+            VideoObject,
+        )
+        assert VideoObject._property_aliases['components'] == {
+            'polygons', 'components',
+        }
+
+    def test_region_types_have_structural_links(self):
+        for name in ('Region', 'TimeFrame', 'Token', 'BoundingBox',
+                     'TimePoint', 'VideoObject'):
+            cls = getattr(AnnotationTypes, name)
+            for prop in ('components', 'representatives'):
+                assert prop in cls.model_fields, (
+                    f"{name} missing '{prop}'"
+                )
+
 
 # ===================================================================
 # Alias classes
