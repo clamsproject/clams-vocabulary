@@ -70,7 +70,7 @@ class Annotation(Thing, AnnotationTypesBase):
         None,
         description="Scores of the parts of this annotation from the model that produced it, one score per part, in "
                     "order. The parts are the annotation itself, as a single-element list (e.g., the probability of "
-                    "a recognized word in a <code>Token</code>); the annotations in <code>targets</code>, in the "
+                    "a recognized word in a <code>Token</code>); the annotations in <code>components</code>, in the "
                     "same order (e.g., the word probabilities of the tokens of a <code>Sentence</code>); or "
                     "sub-intervals that the app defines and documents (e.g., fixed-length audio windows merged into "
                     "a <code>TimeFrame</code>). What a score means (probability, similarity, confidence, etc.) and "

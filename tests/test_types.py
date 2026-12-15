@@ -185,12 +185,25 @@ class TestPropertyAliasesWithRealTypes:
         }
 
     def test_region_types_have_structural_links(self):
-        for name in ('Region', 'TimeFrame', 'Token', 'BoundingBox',
-                     'TimePoint', 'VideoObject'):
-            cls = getattr(AnnotationTypes, name)
+        from clams_vocabulary.types.bounding_box.archetype import (
+            BoundingBox,
+        )
+        from clams_vocabulary.types.region.archetype import Region
+        from clams_vocabulary.types.time_frame.archetype import (
+            TimeFrame,
+        )
+        from clams_vocabulary.types.time_point.archetype import (
+            TimePoint,
+        )
+        from clams_vocabulary.types.token.archetype import Token
+        from clams_vocabulary.types.video_object.archetype import (
+            VideoObject,
+        )
+        for cls in (Region, TimeFrame, Token, BoundingBox,
+                    TimePoint, VideoObject):
             for prop in ('components', 'representatives'):
                 assert prop in cls.model_fields, (
-                    f"{name} missing '{prop}'"
+                    f"{cls.__name__} missing '{prop}'"
                 )
 
 

@@ -30,8 +30,8 @@ class Region(Annotation):
     )
     representatives: Optional[List[str]] = Field(
         None,
-        description="IDs of one or more annotations inside this region that represent the region as a whole (for "
+        description="IDs of one or more of the <code>components</code> that represent this annotation as a whole (for "
                     "example, the time points with the best scores in a time frame, or the head token of a phrase). "
-                    "When the annotation has <code>components</code>, these are usually some of them. The list does "
-                    "not have all the parts, and how the annotations in it were picked is up to the app."
+                    "Every ID in this list must also be in <code>components</code>. How the representatives are "
+                    "picked is up to the app."
     )
