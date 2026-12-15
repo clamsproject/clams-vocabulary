@@ -7,14 +7,14 @@ class Alignment(Thing):
     description: ClassVar[str] = (
         "An alignment between two regions, two documents or a region and a document. Typically one of the regions or "
         "documents is a text span or text document and the other an image or audio segment or document. While there is "
-        "no enforced directionality we tend to consider the text region or document as the target of the alignment."
+        "no enforced directionality we tend to consider the text region or document as the target of the alignment. "
+        "<br><br> "
+        "[note] An alignment is a link between two modalities. For a document that was derived from other "
+        "documents or annotations of the same modality (for example, a summary of a text document), use the "
+        "<code>origins</code> property of the document, and for the parts that an annotation is made of, use "
+        "the <code>components</code> property of the annotation. [/note]"
     )
-    alsoKnownAs: ClassVar[list[str]] = [
-        "http://mmif.clams.ai/vocabulary/Alignment/v1",
-        "http://mmif.clams.ai/0.4.0/vocabulary/Alignment/",
-        "http://mmif.clams.ai/0.4.1/vocabulary/Alignment/",
-        "http://mmif.clams.ai/0.4.2/vocabulary/Alignment/",
-    ]
+    alsoKnownAs: ClassVar[list[str]] = []
 
     sourceType: Optional[str] = Field(
         None,
